@@ -1,0 +1,332 @@
+<script>
+    atOptions = {
+        'key': '4af43c515ceefd1268abeecbe438b8e2',
+        'format': 'iframe',
+        'height': 60,
+        'width': 468,
+        'params': {}
+    };
+</script>
+<script src="https://www.highperformanceformat.com/4af43c515ceefd1268abeecbe438b8e2/invoke.js"></script>
+
+
+
+
+
+<script src="https://pl28788968.effectivegatecpm.com/02/76/1b/02761b093e2fe846b2df7757be2eb96f.js"></script>
+
+
+
+
+<script async="async" data-cfasync="false" src="https://pl28788973.effectivegatecpm.com/5907d41a7eb04d30b4d376b9e47556fa/invoke.js"></script>
+<div id="container-5907d41a7eb04d30b4d376b9e47556fa"></div>
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ramadan Mubarak</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Segoe UI;
+            background: radial-gradient(circle at top, #06131f, #0d2b3e, #000);
+            color: #fff;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .arabic {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: #ffd700;
+        }
+
+        h1 {
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px #00ffd5
+            }
+
+            to {
+                text-shadow: 0 0 30px gold
+            }
+        }
+
+        img {
+            width: 100%;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        input,
+        textarea,
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .generate-btn {
+            background: #00c9a7;
+            color: white
+        }
+
+        .share-btn {
+            background: #25D366;
+            color: white
+        }
+
+        .link-box {
+            margin-top: 8px;
+            font-size: .8rem;
+            word-break: break-all;
+            background: rgba(255, 255, 255, .08);
+            padding: 8px;
+            border-radius: 6px;
+        }
+
+        .section {
+            margin-top: 20px;
+            background: rgba(255, 255, 255, .08);
+            padding: 12px;
+            border-radius: 10px;
+        }
+
+        .comment {
+            background: rgba(255, 255, 255, .1);
+            padding: 6px;
+            border-radius: 6px;
+            margin-top: 5px;
+            font-size: .9rem;
+        }
+
+        canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <canvas id="fireworks"></canvas>
+
+    <div class="container">
+        <div class="arabic">رمضان كريم</div>
+        <h1>🌙 RAMADAN MUBARAK 🌙</h1>
+        <div id="fromText"></div>
+
+        <img src="./ramadan.jpg" alt="Ramadan Mubarak">
+
+        <!-- Name + Link -->
+        <input id="nameInput" placeholder="Apna naam likhiye">
+        <button class="generate-btn" onclick="generateLink()">🔗 Generate Link</button>
+        <div id="generatedLink" class="link-box"></div>
+        <button class="share-btn" onclick="shareLink()">📤 Share to All Apps</button>
+
+        <!-- Visitor Counter -->
+        <div class="section">
+            👥 Total Views: <span id="viewCount">0</span>
+        </div>
+
+        <!-- Tasbeeh Counter -->
+        <div class="section">
+            📿 Tasbeeh Counter
+            <h2 id="tasbeehCount">0</h2>
+            <button onclick="addTasbeeh()">+1 SubhanAllah</button>
+            <button onclick="resetTasbeeh()">Reset</button>
+        </div>
+
+        <!-- Comment Section -->
+        <div class="section">
+            💬 Comments
+            <input id="commentName" placeholder="Naam">
+            <textarea id="commentText" placeholder="Comment likhiye"></textarea>
+            <button onclick="addComment()">Post Comment</button>
+            <div id="comments"></div>
+        </div>
+    </div>
+
+    <script>
+        // Show sender name
+        const params = new URLSearchParams(window.location.search);
+        const sender = params.get('name');
+        if (sender) {
+            document.getElementById('fromText').innerText = "From " + sender;
+        }
+
+        // Generate Link
+        let finalLink = "";
+
+        function generateLink() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (!name) return alert('Enter your name');
+            finalLink = `${location.origin}${location.pathname}?name=${encodeURIComponent(name)}`;
+            document.getElementById('generatedLink').innerText = finalLink;
+        }
+
+        // Share
+        function shareLink() {
+            if (!finalLink) return alert('First generate link');
+            const name = document.getElementById('nameInput').value.trim();
+            const text = `🌙 Ramadan Mubarak from ${name}\n${finalLink}`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Ramadan Mubarak',
+                    text,
+                    url: finalLink
+                });
+            } else {
+                window.open(`https://wa.me/?text=${encodeURIComponent(text)}`);
+            }
+        }
+
+        // Visitor Counter (Browser Based)
+        let views = localStorage.getItem("views") || 0;
+        views++;
+        localStorage.setItem("views", views);
+        document.getElementById("viewCount").innerText = views;
+
+        // Tasbeeh Counter
+        let tasbeeh = localStorage.getItem("tasbeeh") || 0;
+        document.getElementById("tasbeehCount").innerText = tasbeeh;
+
+        function addTasbeeh() {
+            tasbeeh++;
+            localStorage.setItem("tasbeeh", tasbeeh);
+            document.getElementById("tasbeehCount").innerText = tasbeeh;
+        }
+
+        function resetTasbeeh() {
+            tasbeeh = 0;
+            localStorage.setItem("tasbeeh", tasbeeh);
+            document.getElementById("tasbeehCount").innerText = tasbeeh;
+        }
+
+        // Comments (Saved in Browser)
+        function loadComments() {
+            const data = JSON.parse(localStorage.getItem("comments") || "[]");
+            let html = "";
+            data.forEach(c => {
+                html += `<div class="comment"><b>${c.name}</b>: ${c.text}</div>`;
+            });
+            document.getElementById("comments").innerHTML = html;
+        }
+        loadComments();
+
+        function addComment() {
+            const name = document.getElementById("commentName").value;
+            const text = document.getElementById("commentText").value;
+            if (!name || !text) return alert("Fill all fields");
+            const data = JSON.parse(localStorage.getItem("comments") || "[]");
+            data.unshift({
+                name,
+                text
+            });
+            localStorage.setItem("comments", JSON.stringify(data));
+            document.getElementById("commentText").value = "";
+            loadComments();
+        }
+
+        // Colorful Fireworks
+        const canvas = document.getElementById('fireworks');
+        const ctx = canvas.getContext('2d');
+        canvas.width = innerWidth;
+        canvas.height = innerHeight;
+
+        let particles = [];
+
+        function randomColor() {
+            const colors = ['#ff4d4d', '#ffd700', '#00ffd5', '#ff66ff', '#00aaff', '#ffffff'];
+            return colors[Math.floor(Math.random() * colors.length)];
+        }
+
+        function createFirework() {
+            const x = Math.random() * canvas.width;
+            const y = Math.random() * canvas.height / 2;
+            for (let i = 0; i < 120; i++) {
+                particles.push({
+                    x,
+                    y,
+                    dx: (Math.random() - .5) * 8,
+                    dy: (Math.random() - .5) * 8,
+                    life: 120,
+                    color: randomColor()
+                });
+            }
+        }
+
+        function animate() {
+            ctx.fillStyle = 'rgba(0,0,0,.2)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+                p.x += p.dx;
+                p.y += p.dy;
+                p.life--;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+            requestAnimationFrame(animate);
+        }
+
+        setInterval(createFirework, 700);
+        animate();
+    </script>
+
+</body>
+
+</html>
+
+<script>
+    atOptions = {
+        'key': '4af43c515ceefd1268abeecbe438b8e2',
+        'format': 'iframe',
+        'height': 60,
+        'width': 468,
+        'params': {}
+    };
+</script>
+<script src="https://www.highperformanceformat.com/4af43c515ceefd1268abeecbe438b8e2/invoke.js"></script>
+
+
+
+
+
+<script src="https://pl28788968.effectivegatecpm.com/02/76/1b/02761b093e2fe846b2df7757be2eb96f.js"></script>
+
+
+
+
+<script async="async" data-cfasync="false" src="https://pl28788973.effectivegatecpm.com/5907d41a7eb04d30b4d376b9e47556fa/invoke.js"></script>
+<div id="container-5907d41a7eb04d30b4d376b9e47556fa"></div>
